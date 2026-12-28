@@ -321,14 +321,26 @@ function submit(){
  if(mode!=='write'||$('#submit').disabled)return;
  pause();let item={...draft(),at:Date.now(),name:myName()};
  try{comparison=Compare.analyze(d(),item.body,item.name)}catch(e){modal('Text prüfen','<p>'+esc(e.message)+'</p>');return}
- item.score=comparison.score;item.signedVersion=true;item.scoring=2;
+ item.score=comparison.score;item.signedVersion=true;item.scoring=2;item.modelRevision=2;
  item.reason=Mastery.reason(state.practice[key],item,comparison.actual);
  if(item.reason==='counted')Mastery.add(state.practice[key],item.at,item.score);
  draft().edited=true;
- if(item.reason==='counted'||record()[0]?.body!==item.body||record()[0]?.ms!==item.ms)state.history[key]=[item,...record()].slice(0,20);
+ if(item.reason==='counted'||record()[0]?.modelRevision!==item.modelRevision||record()[0]?.body!==item.body||record()[0]?.ms!==item.ms)state.history[key]=[item,...record()].slice(0,20);
  save();drawList();review(item,comparison);
 }
 const fmt=at=>new Date(at).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'});
+// A saved attempt must keep the ending it was scored against.
+function modelForAttempt(a){
+ const model=d();
+ if(a.modelRevision>=2)return model;
+ const rows=model.rows.slice();
+ const [point,de,fa]=rows.at(-1);
+ const [sentence,translation]=model.part==='1'
+  ? ['Was ist euch bei diesem Thema besonders wichtig?','در این موضوع چه چیزی برایتان اهمیت ویژه‌ای دارد؟']
+  : ['Bei Fragen können Sie mir gerne schreiben.','اگر سؤالی داشتید، می‌توانید به من پیام بدهید.'];
+ rows[rows.length-1]=[point,de.replace(sentence+' ',''),fa.replace(translation+' ','')];
+ return {...model,rows};
+}
 function previousAttempts(){
  const a=state.previous;
  if(!a)return '';
@@ -344,8 +356,8 @@ function previousAttempts(){
  (draftText.trim()&&draftText!==entries[0]?.body?item('Früherer Entwurf',draftText):'')+list+'</details>';
 }
 $('#history').onclick=()=>{
- modal('Verlauf · Teil '+key[0]+' / '+d().code,'<p class="muted">'+learningLine(key)+'</p>'+(record().length?record().map((a,i)=>'<button class="attempt" data-a="'+i+'"><span>'+fmt(a.at)+'<small class="recordNote">'+(a.reason==="counted"?"Gewertet":a.reason?"Nur Textvergleich":"Frühere Abgabe")+'</small></span><span>'+Compare.count(a.body)+' Wörter</span><b>'+(a.scoring===2?a.score:Compare.analyze(d(),a.body,a.name).score)+' %</b>'+icon('right')+'</button>').join(''):'<p>Für diese Aufgabe hast du noch keinen Text geprüft.</p>')+previousAttempts());
- $$('[data-a]').forEach(b=>b.onclick=()=>{let a=record()[+b.dataset.a];$('#modal').close();review(a,Compare.analyze(d(),a.body,a.name))})
+ modal('Verlauf · Teil '+key[0]+' / '+d().code,'<p class="muted">'+learningLine(key)+'</p>'+(record().length?record().map((a,i)=>'<button class="attempt" data-a="'+i+'"><span>'+fmt(a.at)+'<small class="recordNote">'+(a.reason==="counted"?"Gewertet":a.reason?"Nur Textvergleich":"Frühere Abgabe")+'</small></span><span>'+Compare.count(a.body)+' Wörter</span><b>'+(a.scoring===2?a.score:Compare.analyze(modelForAttempt(a),a.body,a.name).score)+' %</b>'+icon('right')+'</button>').join(''):'<p>Für diese Aufgabe hast du noch keinen Text geprüft.</p>')+previousAttempts());
+ $$('[data-a]').forEach(b=>b.onclick=()=>{let a=record()[+b.dataset.a];$('#modal').close();review(a,Compare.analyze(modelForAttempt(a),a.body,a.name))})
 };
 const names={spacing:'Getrennt- und Zusammenschreibung',missing:'Fehlt',extra:'Zusätzlich',case:'Groß- und Kleinschreibung',near:'Ähnliche Schreibweise',umlaut:'Umlaut oder ß',replace:'Andere Wortwahl',swap:'Reihenfolge',punct:'Satzzeichen',moved:'Hier eingefügt',target:'Hier erwartet'};
 const category=k=>['spacing','case','near','umlaut','replace'].includes(k)?'changed':['moved','target'].includes(k)?'swap':k;
@@ -361,7 +373,7 @@ function review(a,c){
  mode='result';timer=false;attempt=a;comparison=c;tab='diff';filter='all';showFa=false;
  document.body.classList.remove('focus');crumb();
  let s=c.stats,old=record()[0]!==a&&a.at!==record()[0]?.at;
- $('#stage').innerHTML=`<div class="page review"><div><div class="eyebrow">${old?'Verlauf':'Auswertung'} · ${fmt(a.at)} · ${time(a.ms)} min</div><h1 style="margin-bottom:0">${esc(d().de)}</h1></div>
+ $('#stage').innerHTML=`<div class="page review"><div><div class="eyebrow">${!a.modelRevision?'Verlauf · Frühere Vorlage':old?'Verlauf':'Auswertung'} · ${fmt(a.at)} · ${time(a.ms)} min</div><h1 style="margin-bottom:0">${esc(d().de)}</h1></div>
  <div class="result"><div class="ring" style="--score:${c.score}%"><strong>${c.score}%</strong></div>
  <div><h2>${c.perfect?'Genau wie die Vorlage!':'Worttreue zur Vorlage'}</h2><p class="muted">${s.correct} von ${c.total} Wörtern stimmen überein. Zusätze senken die Worttreue. Keine Prüfungsnote.</p>
  <div class="stats">${Object.entries(labels).map(([k,l])=>'<span class="'+(s[k]?k:'')+'"><b>'+s[k]+'</b>'+l+'</span>').join('')}</div>

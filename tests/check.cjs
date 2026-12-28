@@ -3,6 +3,14 @@ let issues=[],num=0;
 for(let [k,d] of Object.entries(D)){
  const t=C.text(d),a=x=>{num++;return C.analyze(d,x)};
  assert(a(t).perfect)
+ const [closing,translated,delta]=d.part==='1'
+  ? ['Was ist euch bei diesem Thema besonders wichtig?','در این موضوع چه چیزی برایتان اهمیت ویژه‌ای دارد؟',8] : ['Bei Fragen können Sie mir gerne schreiben.','اگر سؤالی داشتید، می‌توانید به من پیام بدهید.',7];
+ assert.equal(t.split(closing).length,2);
+ assert.equal(d.rows.at(-1)[2].split(translated).length,2);
+ assert.equal(C.count(d.rows.map(row=>row[1]).join(' ')),d.wc);
+ const omitted=a(t.replace(closing+' ',''));
+ assert.equal(omitted.stats.missing,delta);
+ assert(omitted.score<100);
  assert(a(t.normalize('NFD').replace(/ /g,'   ')).perfect);
  if(d.sign[0]){
   const bare=t.slice(0,-1-C.signature.length);
