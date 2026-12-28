@@ -1,6 +1,6 @@
 const prefix = 'schreibraum-b2-';
-const cacheName = prefix+'v4-endings';
-const app = ['./','index.html','app.js','style.css','lessons.js','mastery.js','compare.js',
+const cacheName = prefix+'v5-anki';
+const app = ['./','index.html','app.js','style.css','anki.js','anki.css','lessons.js','mastery.js','compare.js',
  'manifest.webmanifest','Vazirmatn-Regular.ttf','icon-192.png','icon-512.png'];
 const photos = [1,2].flatMap(part=>Array.from({length:33},(_,i)=>part+String(i+101)+'.jpg'));
 self.addEventListener('install',event=>event.waitUntil((async()=>{

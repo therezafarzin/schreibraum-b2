@@ -28,6 +28,7 @@ const time=ms=>[Math.floor(ms/60000),Math.floor(ms/1000)%60].map(n=>String(n).pa
 let seq=0,pending=null,status=blocked?'failed':'saved';
 function showStatus(){
  const el=$('#save');
+ const warning=$('#akWarning');if(warning)warning.hidden=status!=='failed';
  if(el)el.innerHTML=status==='failed'?'Nicht gespeichert':status==='busy'?'Speichern …':draft().body?icon('ok')+' Lokal gespeichert':'';
  $('#error').hidden=status!=='failed';
  if(blocked)$('#error').textContent='Lokaler Speicher nicht verfügbar. Änderungen werden nicht gespeichert.';
@@ -423,7 +424,7 @@ function detail(){
  }
 }
 document.addEventListener('keydown',e=>{
- if(reader.open||$('#modal').open||e.isComposing)return;
+ if($('#ankiPanel').open||reader.open||$('#modal').open||e.isComposing)return;
  if(e.key==='Escape'&&document.body.classList.contains('drawer')){drawer(false);return}
  if(e.key==='Escape'&&document.body.classList.contains('focus'))$('#expand')?.click();
  if(e.metaKey||e.ctrlKey){

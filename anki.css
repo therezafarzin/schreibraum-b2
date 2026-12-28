@@ -1,0 +1,88 @@
+#anki{background:var(--soft);color:var(--accent);padding:7px 10px;gap:6px;min-height:34px}
+#anki:hover,#akDue:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+#anki svg{width:17px;height:17px}
+#ankiPanel{padding:0;width:min(705px,94vw);max-width:96vw;max-height:92vh;max-height:92dvh;overflow:hidden;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink)}
+#ankiPanel[open]{display:flex;flex-direction:column}
+.akHeader{padding:17px 28px 20px;flex:none;border-bottom:1px solid var(--line)}
+.akRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#akTitle{font-size:30px}
+#akDue{background:var(--soft);color:var(--accent);font-size:13px}
+#akDue[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent)}
+#akHelp,#akClose{width:36px;height:36px;color:var(--muted)}
+.akSelect{display:grid;grid-template-columns:minmax(0,1fr) 165px;gap:10px;margin-top:15px}
+.akSelect select{font:inherit;font-weight:550;font-size:14px;cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:9px 10px;border-radius:9px;width:100%;text-overflow:ellipsis;min-width:0;height:42px}
+#akScroll{overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;padding:21px 28px 25px;scroll-padding-bottom:16px}
+#akHint{margin:0 0 16px;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:14px;line-height:1.55}
+#akHint p{margin-bottom:10px}
+.akInfo{font-size:13px;color:var(--muted);gap:14px}
+.akInfo b{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--accent)}
+#akBody .track{height:4px;background:var(--line)}
+#akBody .track div{background:var(--accent)}
+.akQuestion{border-radius:16px;padding:22px 24px;background:var(--soft);margin:21px 0}
+.akQuestion small{font-weight:700;letter-spacing:1.4px;color:var(--accent);font-size:11px}
+.akQuestion p{font:24px/1.82 V,sans-serif;margin:7px 0 0;color:var(--ink);text-align:right}
+#akBody label{font-size:14px;font-weight:600;display:block;margin:0 0 8px}
+#akInput{display:block;width:100%;font-size:17px;background:var(--paper);color:var(--ink);caret-color:var(--accent);line-height:1.6;border:1px solid var(--line);border-radius:12px;resize:vertical;min-height:90px;padding:12px 15px}
+#akInput:focus{outline:none;border-color:var(--accent)}
+#akInput:read-only{min-height:68px;color:var(--muted)}
+.akKeys{display:flex;gap:7px;margin:12px 0 20px}
+.akKeys button{background:var(--chip,#f1f5f1);border:1px solid var(--line);padding:4px 10px;font-size:15px;min-width:36px}
+.akKeys button:hover{color:var(--accent);border-color:var(--accent)}
+#akCheck,#akNext{min-width:142px}
+#akShow,#akAgain{padding:10px 6px;color:var(--accent)}
+#akFeedback{padding:15px 0;margin-bottom:6px;overflow-wrap:anywhere}
+#akFeedback small{color:var(--muted);display:block;margin:10px 0 3px}
+#akFeedback p,.akDiff{font-size:17px;line-height:1.75}
+.akVerdict{font-weight:650;color:var(--accent)}
+.akDiff{padding-top:7px}
+.akNote{font-size:13px;color:var(--muted);margin-top:8px}
+.akDone{padding:17px 0;text-align:center}
+.akDone h2{margin-bottom:10px}
+.akBadge{color:var(--accent);margin-bottom:12px}
+.akBadge svg{width:43px;height:43px}
+.akChoices{margin:26px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+@media(min-width:931px) and (max-width:1170px){
+ header #crumb{font-size:0;gap:0}
+ header #crumb svg,header #crumb .kind{display:none}
+ header #crumb b{font-size:13px;margin-left:4px}
+}
+@media(max-width:930px){
+ #anki svg{display:none}
+ #anki{font-size:13px}
+ #ankiPanel{max-height:min(96dvh,var(--visible,96dvh))}
+}
+@media(max-width:775px){
+ #crumb .kind,#history span{display:none}
+ #ankiPanel{width:96vw}
+ .akHeader{padding:9px 14px 14px}
+ #akTitle{font-size:25px}
+ .akHeader .flex{gap:2px}
+ #akScroll{padding:15px}
+ .akSelect{grid-template-columns:minmax(0,1fr) 128px;gap:7px;margin-top:8px}
+ .akSelect select{font-size:16px;padding:6px}
+ .akQuestion{margin:14px 0;padding:13px 15px}
+ .akQuestion p{font-size:21px}
+ .akKeys{gap:5px;margin:11px 0 14px}
+ .akKeys button{flex:1;min-width:0;max-width:50px;min-height:38px;padding:5px}
+ #akInput{font-size:16px;padding:10px 12px}
+ #akNext,#akCheck{min-width:110px}
+ #akDue{padding:7px;font-size:12px}
+ #akHelp,#akClose{width:32px;padding:5px}
+}
+@media(max-width:470px){
+ #anki{font-size:12px;padding:7px 8px;margin-right:4px;min-width:0}
+ header #crumb{font-size:0;gap:0}
+ header #crumb svg{display:none}
+ header #crumb b{font-size:12px}
+}
+@media(max-width:368px){
+ header #crumb{display:none}
+ .akSelect{grid-template-columns:minmax(0,1fr) 116px}
+ #akScroll{padding:12px}
+}
+@media(max-height:500px){
+ #ankiPanel[open]{display:block;overflow-y:auto}
+ #akScroll{overflow:visible}
+ .akHeader{padding-top:5px;padding-bottom:7px}
+}
+#akWarning{padding:8px 12px;background:#982f22;color:white}

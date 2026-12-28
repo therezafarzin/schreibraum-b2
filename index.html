@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png"><title>Schreibraum · B2</title><link rel="stylesheet" href="style.css"></head>
+<link rel="icon" href="icon-192.png"><title>Schreibraum · B2</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="anki.css"></head>
 <body>
 <div id="shade"></div><aside id="drawer" aria-label="Themenauswahl">
  <div class="brand"><svg viewBox="0 0 36 36" width="36" height="36"><rect width="36" height="36" rx="10" fill="#b9f1d8"/><path d="M7 29l4-16 10-4 6 6-4 10z" fill="#11463f"/><path stroke="#b9f1d8" stroke-width="1.7" d="M6 30l10-10"/><circle cx="17" cy="19" r="2.5" fill="#b9f1d8"/><path d="M23 7l2-2 6 6-2 2" fill="#11463f"/></svg>Schreibraum <small>B2</small><button id="dismiss" data-i="close" aria-label="Schließen"></button></div>
@@ -17,10 +17,34 @@
 <button id="nameBtn"><i data-i="pen"></i>Unterschrift</button></aside>
 <main>
 <header><div class="flex"><button id="side" aria-controls="drawer" aria-expanded="true" title="Seitenleiste ein- oder ausblenden" data-i="side"></button><span id="crumb"></span></div>
- <div class="flex"><button id="plan">Lernstand <span id="dueCount" hidden></span></button><button id="random" title="Zufällige Aufgabe" data-i="shuffle"></button><button id="history" title="Verlauf"><i data-i="history"></i><span>Verlauf</span></button><button id="help" title="So funktioniert der Vergleich" data-i="help"></button></div>
+ <div class="flex"><button id="anki" aria-haspopup="dialog" aria-controls="ankiPanel"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10 3 6l12-4 1 3M5 8h16v13H5zM10 14l2 2 4-4"/></svg>Anki</button><button id="plan">Lernstand <span id="dueCount" hidden></span></button><button id="random" title="Zufällige Aufgabe" data-i="shuffle"></button><button id="history" title="Verlauf"><i data-i="history"></i><span>Verlauf</span></button><button id="help" title="So funktioniert der Vergleich" data-i="help"></button></div>
 </header>
 <div id="stage"></div>
 </main>
+<dialog id="ankiPanel" aria-labelledby="akTitle">
+ <div class="akHeader">
+  <div class="akRow">
+   <h2 id="akTitle">Anki</h2>
+   <div class="flex">
+    <button id="akDue">Heute fällig</button>
+    <button id="akHelp" aria-label="Hilfe" aria-expanded="false" aria-controls="akHint" data-i="help"></button>
+    <button id="akClose" aria-label="Schließen" data-i="close" autofocus></button>
+   </div>
+  </div>
+  <div class="akSelect">
+   <select id="akDeck" aria-label="Aufgaben auswählen"></select>
+   <select id="akOrder" aria-label="Reihenfolge"><option value="ordered">Geordnet</option><option value="mix">Gemischt</option></select>
+  </div>
+ </div>
+ <div id="akWarning" role="alert" hidden>Fortschritt konnte nicht gespeichert werden.</div><div id="akScroll">
+  <div id="akHint" hidden>
+   <p>Wähle einen Code, einen Teil oder alle Texte. „Gemischt“ zeigt jeden deutschen Satz pro Runde nur einmal. Pro Auswahl bleibt deine Stelle gespeichert.</p>
+   <p>Mit Enter prüfst du deine Antwort. Verglichen wird mit dem Mustertext. Andere Übersetzungen können ebenfalls richtig sein.</p>
+   <p>Fehler und aufgedeckte Lösungen kannst du heute wiederholen. Richtige Sätze kommen nach 1, 3, 7, 14 und dann 30 Tagen wieder. Gleiche Sätze teilen sich einen Termin. Der Lernstand für ganze Texte bleibt unverändert.</p>
+  </div>
+  <div id="akBody"></div>
+ </div>
+</dialog>
 <dialog id="reader" aria-labelledby="readTitle" aria-describedby="readCode">
  <div class="readHead">
   <div class="readTop">
@@ -43,4 +67,4 @@
 <dialog id="modal" aria-labelledby="modalTitle"><div class="between"><h2 id="modalTitle"></h2><button data-i="close" id="close" title="Schließen"></button></div><div id="modalBody"></div></dialog>
 <div id="error" role="alert" hidden>Speichern fehlgeschlagen. Bitte sichere deinen Text vor dem Schließen.</div>
 <script src="lessons.js"></script><script src="compare.js"></script><script src="mastery.js"></script><script src="app.js"></script>
-</body></html>
+<script src="anki.js"></script></body></html>
