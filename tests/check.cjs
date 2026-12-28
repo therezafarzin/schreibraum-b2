@@ -25,7 +25,7 @@ for(let [k,d] of Object.entries(D)){
 console.log(num,issues.length,issues.slice(0,4))
 assert.equal(issues.length,0);
 const d=D[1101],ref=C.text(d),q=s=>C.analyze(d,s);
-for(let [x,y,kind] of [['ihr morgens','morgens ihr','swap'],['Arbeit','arbeit','case'],['überlege','uberlege','umlaut'],['überlege','ueberlege','umlaut'],['wie kommt','wie komt','near'],['wie kommt','wiekommt','spacing'],['Verkehrsmittel','Verkehrs mittel','spacing'],['Arbeit?','Arbeit','punct'],['das Auto','das Auto Auto','extra'],['welches Verkehrsmittel','welches','missing']]){
+for(let [x,y,kind] of [['ihr morgens','morgens ihr','swap'],['Arbeit','arbeit','case'],['für','fur','umlaut'],['für','fuer','umlaut'],['wie kommt','wie komt','near'],['wie kommt','wiekommt','spacing'],['Parkplatz','Park platz','spacing'],['Arbeit?','Arbeit','punct'],['das Auto','das Auto Auto','extra'],['kurze Wege','Wege','missing']]){
  const result=q(ref.replace(x,y));assert.deepEqual(result.groups.filter(g=>g.k!=='ok').map(g=>g.k),[kind],x)
 }
 let moved=q(ref.replace(d.rows[2][1],'')+' '+d.rows[2][1]);assert.equal(moved.stats.swap,C.count(d.rows[2][1]))

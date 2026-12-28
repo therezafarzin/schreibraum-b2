@@ -2,10 +2,10 @@
 
 [Schreibraum im Browser öffnen](https://therezafarzin.github.io/schreibraum-b2/)
 
-68 Schreibaufgaben für Deutsch B2 mit Fotos, Mustertexten und persischen Übersetzungen. Wähle Teil 1 oder Teil 2, schreibe deinen Text und tippe auf **Text prüfen**. Der Vergleich markiert Unterschiede zur Vorlage und bewertet die Worttreue. Eine alternative Formulierung kann ebenfalls richtig sein.
+68 Schreibaufgaben für Deutsch B2 mit Fotos, Mustertexten auf Niveau B1.2 und passenden persischen Übersetzungen. Wähle Teil 1 oder Teil 2, schreibe deinen Text und tippe auf **Text prüfen**. Der Vergleich markiert Unterschiede zur Vorlage und bewertet die Worttreue. Eine alternative Formulierung kann ebenfalls richtig sein.
 
 - Unter **Unterschrift** lässt sich der Name für Teil 2 festlegen.
-- **Verlauf** zeigt die letzten 20 Abgaben der aktuellen Aufgabe.
+- **Verlauf** zeigt die letzten 20 Abgaben der aktuellen Aufgabe. Ältere Texte und Entwürfe bleiben im Archiv der jeweiligen Aufgabe.
 - **Lernstand** plant Wiederholungen anhand eigenständiger Versuche an verschiedenen Tagen.
 - Auf dem Handy öffnet das Symbol oben links die Aufgabenliste. Im Schreibbereich blendet der Fokusmodus die Aufgabe aus.
 

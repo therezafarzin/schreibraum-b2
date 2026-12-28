@@ -12,6 +12,15 @@ try {
 } catch {blocked=true}
 if(blocked)initial=null;
 const state={current:'1101',drafts:{},history:{},...initial};
+
+// Keep the old answers readable without grading them against a different text.
+if(!state.edition){
+ if(initial){
+  state.previous={drafts:state.drafts,history:state.history,practice:state.practice||{}};
+  state.drafts={};state.history={};state.practice={};
+ }
+ state.edition='b12';
+}
 let key=order.includes(state.current)?state.current:'1101',mode='write',attempt=null,comparison=null,tab='diff',timer=false,lastTick=Date.now(),filter='all',showFa=false,paused=false;
 const d=()=>lessons[key],partKeys=()=>order.filter(k=>k[0]===key[0]),record=()=>state.history[key]||[];
 const draft=()=>state.drafts[key]??={body:'',ms:0};
@@ -187,7 +196,7 @@ window.addEventListener('focus',()=>{lastTick=Date.now();timer=document.activeEl
 function modal(title,body){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;$('#modal').showModal()}
 $('#close').onclick=()=>$('#modal').close();
 $('#help').onclick=()=>modal('So wird verglichen',`
-<p><b>Schreibe aus dem Gedächtnis.</b> Verglichen wird mit der zweisprachigen Ausgabe „Schreiben B2“, einschließlich Anrede und Grußformel. Schreibe in Teil 2 „Mit freundlichen Grüßen“ ohne Komma auf eine eigene Zeile und deinen Namen in die nächste. Der Wortzähler und der Vergleich berücksichtigen auch die Unterschrift „${esc(myName())}“.</p>
+<p><b>Schreibe aus dem Gedächtnis.</b> Verglichen wird mit den neuen Mustertexten auf Niveau B1.2, einschließlich Anrede und Grußformel. Schreibe in Teil 2 „Mit freundlichen Grüßen“ ohne Komma auf eine eigene Zeile und deinen Namen in die nächste. Der Wortzähler und der Vergleich berücksichtigen auch die Unterschrift „${esc(myName())}“.</p>
 <p><b>Worttreue</b> ist der Anteil exakt passender Wörter an allen Wörtern der Vorlage plus zusätzlichen Wörtern. Vertauschte Wörter zählen als Abweichung. Satzzeichen werden separat angezeigt. Leerzeichen, Zeilenumbrüche und typografische Varianten der Anführungszeichen ändern die Prozentzahl nicht.</p>
 <p>Eine andere Formulierung kann korrekt sein. Die App vergleicht den Wortlaut und vergibt keine Prüfungsnote. Die Zuordnung zu den Aufgabenpunkten folgt der Vorlage.</p>
 <p><b>Bedienung</b> · ⌘ F sucht einen Code, ⌘ ↩ prüft den Text. Die Uhr läuft beim Schreiben im Textfeld. Deine Entwürfe und die letzten 20 Abgaben pro Aufgabe bleiben nur in diesem Browser. Beim Löschen der Websitedaten gehen sie verloren.</p>
@@ -217,7 +226,7 @@ function write(){
  mode='write';timer=false;paused=false;document.body.classList.remove('focus');crumb();
  let a=d(),s=draft();
  $('#stage').innerHTML=`<div class="page">
- <div class="prompt"><div><div class="eyebrow">${a.part==='1'?'Forumsbeitrag':'Nachricht'} &nbsp;·&nbsp; ${a.code}</div>
+ <div class="prompt"><div><div class="eyebrow">B1.2 · ${a.part==='1'?'Forumsbeitrag':'Nachricht'} &nbsp;·&nbsp; ${a.code}</div>
  <h1>${esc(a.de)}</h1>${a.s?'<p>'+esc(a.s)+'</p>':''}
  <ul class="tasks">${a.q.map((t,i)=>'<li><span>'+(i+1)+'</span><div>'+esc(t)+'</div></li>').join('')}</ul></div>
  <div class="photo"><img alt="" src="${key.slice(0,4)}.jpg"></div></div>
@@ -264,8 +273,22 @@ function submit(){
  save();drawList();review(item,comparison);
 }
 const fmt=at=>new Date(at).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'});
+function previousAttempts(){
+ const a=state.previous;
+ if(!a)return '';
+ const draftText=a.drafts[key]?.body||'',entries=a.history[key]||[];
+ const scores=a.practice[key]||[];
+ if(!entries.length&&!draftText.trim()&&!scores.length)return '';
+ const oldValue=Mastery.estimate(scores);
+ const item=(title,body)=>'<details><summary>'+title+'</summary><div class="raw">'+esc(body)+'</div></details>';
+ const list=entries.map(e=>item(fmt(e.at)+' · '+esc(e.score)+' %',e.body)).join('');
+ return '<details class="archive"><summary>Frühere Texte · Archiv</summary>'+
+ '<p class="muted">Diese Versuche gehören zur früheren Vorlage. Der Lernstand für B1.2 wird separat berechnet.</p>'+
+ (oldValue.days?'<p>Früherer Lernstand · '+percent(oldValue)+'</p>':'')+
+ (draftText.trim()&&draftText!==entries[0]?.body?item('Früherer Entwurf',draftText):'')+list+'</details>';
+}
 $('#history').onclick=()=>{
- modal('Verlauf · Teil '+key[0]+' / '+d().code,'<p class="muted">'+learningLine(key)+'</p>'+(record().length?record().map((a,i)=>'<button class="attempt" data-a="'+i+'"><span>'+fmt(a.at)+'<small class="recordNote">'+(a.reason==="counted"?"Gewertet":a.reason?"Nur Textvergleich":"Frühere Abgabe")+'</small></span><span>'+Compare.count(a.body)+' Wörter</span><b>'+(a.scoring===2?a.score:Compare.analyze(d(),a.body,a.name).score)+' %</b>'+icon('right')+'</button>').join(''):'<p>Für diese Aufgabe hast du noch keinen Text geprüft.</p>'));
+ modal('Verlauf · Teil '+key[0]+' / '+d().code,'<p class="muted">'+learningLine(key)+'</p>'+(record().length?record().map((a,i)=>'<button class="attempt" data-a="'+i+'"><span>'+fmt(a.at)+'<small class="recordNote">'+(a.reason==="counted"?"Gewertet":a.reason?"Nur Textvergleich":"Frühere Abgabe")+'</small></span><span>'+Compare.count(a.body)+' Wörter</span><b>'+(a.scoring===2?a.score:Compare.analyze(d(),a.body,a.name).score)+' %</b>'+icon('right')+'</button>').join(''):'<p>Für diese Aufgabe hast du noch keinen Text geprüft.</p>')+previousAttempts());
  $$('[data-a]').forEach(b=>b.onclick=()=>{let a=record()[+b.dataset.a];$('#modal').close();review(a,Compare.analyze(d(),a.body,a.name))})
 };
 const names={spacing:'Getrennt- und Zusammenschreibung',missing:'Fehlt',extra:'Zusätzlich',case:'Groß- und Kleinschreibung',near:'Ähnliche Schreibweise',umlaut:'Umlaut oder ß',replace:'Andere Wortwahl',swap:'Reihenfolge',punct:'Satzzeichen',moved:'Hier eingefügt',target:'Hier erwartet'};
@@ -312,7 +335,7 @@ function detail(){
  const para=(title,body)=>'<div class="para"><small>'+title+'</small><div>'+body+'</div></div>';
  if(tab==='mine')wrap.innerHTML='<div class="raw">'+esc(attempt.body)+'</div>';
  if(tab==='sample'){
-  wrap.innerHTML='<div class="between"><b>Schreiben B2 · Seite '+d().page+'</b><button id="fa" class="secondary">Übersetzung '+(showFa?'ausblenden':'zeigen')+'</button></div>'+c.sections.map(([t,g,f])=>para(t,esc(g)+(showFa?'<div class="translation" lang="fa">'+esc(f)+'</div>':''))).join('');
+  wrap.innerHTML='<div class="between"><b>B1.2 · Code '+d().code+'</b><button id="fa" class="secondary">Übersetzung '+(showFa?'ausblenden':'zeigen')+'</button></div>'+c.sections.map(([t,g,f])=>para(t,esc(g)+(showFa?'<div class="translation" lang="fa">'+esc(f)+'</div>':''))).join('');
   $('#fa').onclick=()=>{showFa=!showFa;detail()}
  }
  if(tab==='diff'){

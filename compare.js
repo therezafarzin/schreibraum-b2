@@ -16,7 +16,7 @@ const Compare=(()=>{
  }
  const count=t=>tokens(t).filter(x=>x.word).length;
  const signature='Max Mustermann';
- function parts(d,name=signature){return [['Anrede',...d.greet],...d.rows.map(([n,de,fa],i)=>[n==='0'?(i===0?'Einleitung':'Schluss'):'Punkt '+n,de,fa]),...(d.part==='2'?[['Grußformel',...d.sign],['Unterschrift',name,'نام و نام خانوادگی']]:[])]}
+ function parts(d,name=signature){return [['Anrede',...d.greet],...d.rows.map(([n,de,fa],i)=>[n==='0'?(i===0?'Einleitung':i===d.rows.length-1?'Schluss':'Beispiel'):(n.includes(',')?'Punkte ':'Punkt ')+n,de,fa]),...(d.part==='2'?[['Grußformel',...d.sign],['Unterschrift',name,'نام و نام خانوادگی']]:[])]}
  function text(d,name){return parts(d,name).map(([label,g],i)=>(i===0?'':label==='Unterschrift'?'\n':'\n\n')+g).join('')}
  function signed(t,name=signature){
   const last=t.normalize('NFC').trimEnd().split(/[\r\n\u2028\u2029]/u).map(line=>line.trim().replace(/\s+/gu,' ')).filter(Boolean);
