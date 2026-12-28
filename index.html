@@ -1,0 +1,27 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#101619">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png"><title>Schreibraum · B2</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="shade"></div><aside id="drawer" aria-label="Themenauswahl">
+ <div class="brand"><svg viewBox="0 0 36 36" width="36" height="36"><rect width="36" height="36" rx="10" fill="#b9f1d8"/><path d="M7 29l4-16 10-4 6 6-4 10z" fill="#11463f"/><path stroke="#b9f1d8" stroke-width="1.7" d="M6 30l10-10"/><circle cx="17" cy="19" r="2.5" fill="#b9f1d8"/><path d="M23 7l2-2 6 6-2 2" fill="#11463f"/></svg>Schreibraum <small>B2</small><button id="dismiss" data-i="close" aria-label="Schließen"></button></div>
+ <div class="seg"><button id="one">Teil 1</button><button id="two">Teil 2</button></div>
+ <label class="search"><i data-i="search"></i><input id="query" type="search" placeholder="Code oder Thema" aria-label="Code oder Thema" spellcheck="false"><kbd>⌘ F</kbd></label>
+ <div class="cap" id="listhead"></div>
+ <nav id="list" aria-label="Aufgaben"></nav>
+ <div id="progress"></div>
+<button id="nameBtn"><i data-i="pen"></i>Unterschrift</button></aside>
+<main>
+<header><div class="flex"><button id="side" aria-controls="drawer" aria-expanded="true" title="Seitenleiste ein- oder ausblenden" data-i="side"></button><span id="crumb"></span></div>
+ <div class="flex"><button id="plan">Lernstand <span id="dueCount" hidden></span></button><button id="random" title="Zufällige Aufgabe" data-i="shuffle"></button><button id="history" title="Verlauf"><i data-i="history"></i><span>Verlauf</span></button><button id="help" title="So funktioniert der Vergleich" data-i="help"></button></div>
+</header>
+<div id="stage"></div>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="between"><h2 id="modalTitle"></h2><button data-i="close" id="close" title="Schließen"></button></div><div id="modalBody"></div></dialog>
+<div id="error" role="alert" hidden>Speichern fehlgeschlagen. Bitte sichere deinen Text vor dem Schließen.</div>
+<script src="lessons.js"></script><script src="compare.js"></script><script src="mastery.js"></script><script src="app.js"></script>
+</body></html>
