@@ -1,5 +1,5 @@
 const prefix = 'schreibraum-b2-';
-const cacheName = prefix+'v2-b12';
+const cacheName = prefix+'v3-reader';
 const app = ['./','index.html','app.js','style.css','lessons.js','mastery.js','compare.js',
  'manifest.webmanifest','Vazirmatn-Regular.ttf','icon-192.png','icon-512.png'];
 const photos = [1,2].flatMap(part=>Array.from({length:33},(_,i)=>part+String(i+101)+'.jpg'));

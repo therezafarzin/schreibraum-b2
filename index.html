@@ -21,6 +21,25 @@
 </header>
 <div id="stage"></div>
 </main>
+<dialog id="reader" aria-labelledby="readTitle" aria-describedby="readCode">
+ <div class="readHead">
+  <div class="readTop">
+   <div id="readCode" aria-live="polite"></div>
+   <button id="readClose" data-i="close" aria-label="Schließen" autofocus></button>
+  </div>
+  <h2 id="readTitle"></h2>
+  <div class="readModes" role="group" aria-label="Sprache">
+   <button id="readDe" aria-pressed="false">Nur Deutsch</button>
+   <button id="readBoth" aria-pressed="true">Deutsch + <span lang="fa" dir="rtl">فارسی</span></button>
+  </div>
+ </div>
+ <div id="readBody" tabindex="0" role="region" aria-label="Mustertext"></div>
+ <div class="readBottom">
+  <button id="readPrev" aria-label="Vorheriger Text" data-i="right"></button>
+  <button id="readWrite" class="primary"><i data-i="pen"></i>Jetzt schreiben</button>
+  <button id="readNext" aria-label="Nächster Text" data-i="right"></button>
+ </div>
+</dialog>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="between"><h2 id="modalTitle"></h2><button data-i="close" id="close" title="Schließen"></button></div><div id="modalBody"></div></dialog>
 <div id="error" role="alert" hidden>Speichern fehlgeschlagen. Bitte sichere deinen Text vor dem Schließen.</div>
 <script src="lessons.js"></script><script src="compare.js"></script><script src="mastery.js"></script><script src="app.js"></script>

@@ -222,6 +222,61 @@ function update(){
  $('#fresh').hidden=!s||!record().some(r=>r.body===s);
  showStatus();
 }
+// Browse model texts separately from the active draft, history and scoring.
+paths.book='M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14';
+const reader=$('#reader'),readBody=$('#readBody');
+let readingIndex=0,readBilingual=true;
+function readLanguage(both){
+ const top=readBody.getBoundingClientRect().top;
+ const anchor=[...readBody.children].find(el=>el.getBoundingClientRect().bottom>top+1);
+ const offset=anchor?anchor.getBoundingClientRect().top-top:0;
+ readBilingual=both;
+ $('#readBoth').setAttribute('aria-pressed',String(both));
+ $('#readDe').setAttribute('aria-pressed',String(!both));
+ $$('#readBody [lang="fa"]').forEach(el=>el.hidden=!both);
+ if(anchor){
+  const pos=anchor.getBoundingClientRect();
+  readBody.scrollTop+=pos.top-top-Math.max(offset,Math.min(0,40-pos.height));
+ }
+}
+function readPage(i){
+ if(i<0||i>=order.length)return;
+ readingIndex=i;
+ const task=lessons[order[i]];
+ $('#readCode').textContent='Teil '+task.part+'  ·  Code '+task.code+'  /  B1.2';
+ $('#readTitle').textContent=task.de;
+ $('#readPrev').disabled=i===0;
+ $('#readNext').disabled=i===order.length-1;
+ const pairs=Compare.parts(task,myName());
+ readBody.innerHTML=pairs.map(([label,de,fa])=>
+  '<section class="readPair"><p lang="de">'+esc(de)+'</p><p lang="fa" dir="rtl"'+(readBilingual?'':' hidden')+'>'+esc(fa)+'</p></section>'
+ ).join('');
+ readBody.scrollTop=0;
+}
+function openReader(){
+ pause();
+ readPage(order.indexOf(key));
+ reader.showModal();
+ readBody.scrollTop=0;
+}
+$('#readBoth').onclick=()=>readLanguage(true);
+$('#readDe').onclick=()=>readLanguage(false);
+$('#readPrev').onclick=()=>readPage(readingIndex-1);
+$('#readNext').onclick=()=>readPage(readingIndex+1);
+$('#readClose').onclick=()=>reader.close();
+$('#readWrite').onclick=()=>{
+ const selected=order[readingIndex];
+ reader.close();
+ if(key!==selected)enter(selected);
+ $('#editor').focus()
+};
+reader.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();readPage(readingIndex+(e.key==='ArrowRight'?1:-1))
+ }
+});
+
 function write(){
  mode='write';timer=false;paused=false;document.body.classList.remove('focus');crumb();
  let a=d(),s=draft();
@@ -230,13 +285,14 @@ function write(){
  <h1>${esc(a.de)}</h1>${a.s?'<p>'+esc(a.s)+'</p>':''}
  <ul class="tasks">${a.q.map((t,i)=>'<li><span>'+(i+1)+'</span><div>'+esc(t)+'</div></li>').join('')}</ul></div>
  <div class="photo"><img alt="" src="${key.slice(0,4)}.jpg"></div></div>
- <div class="paper"><div class="meta"><div class="flex">${icon('pen')}<b>Dein Text</b><small id="save" class="flex"></small></div><div class="flex">
+ <div class="paper"><div class="meta"><div class="flex">${icon('pen')}<b>Dein Text</b><button type="button" id="readText" aria-haspopup="dialog" aria-controls="reader">${icon('book')}Mustertext lesen</button><small id="save" class="flex"></small></div><div class="flex">
  <button class="timer" title="Schreibzeit anhalten oder fortsetzen" id="pause">${icon('clock')} <span id="clock">${time(s.ms)}</span><i id="picon">${icon('pause')}</i></button>
  <button id="expand" title="Fokusmodus">${icon('expand')}</button></div></div>
  <textarea id="editor" aria-label="Dein Text" lang="de" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" maxlength="16000" placeholder="Schreibe hier ${a.part==='1'?'deinen Forumsbeitrag':'deine Nachricht'} …"></textarea>
  <div class="tools between"><div class="flex">${[...'äöüßÄÖÜ'].map(c=>'<button data-c="'+c+'">'+c+'</button>').join('')}</div></div></div>
  <div class="actions"><div id="words" class="count"></div><button id="fresh" class="fresh" hidden>Neu schreiben</button><button id="submit" class="primary">Text prüfen <kbd>⌘ ↩</kbd></button></div></div>`;
  $('#stage').scrollTop=0;
+ $('#readText').onclick=openReader;
  const editor=$('#editor');editor.value=s.body;editor.readOnly=false;
  editor.onfocus=()=>{timer=true;lastTick=Date.now();revealEditor()};editor.onblur=pause;
  const dirty=()=>!!s.body.trim()&&s.body!==record()[0]?.body;
@@ -355,7 +411,7 @@ function detail(){
  }
 }
 document.addEventListener('keydown',e=>{
- if($('#modal').open||e.isComposing)return;
+ if(reader.open||$('#modal').open||e.isComposing)return;
  if(e.key==='Escape'&&document.body.classList.contains('drawer')){drawer(false);return}
  if(e.key==='Escape'&&document.body.classList.contains('focus'))$('#expand')?.click();
  if(e.metaKey||e.ctrlKey){
