@@ -29,7 +29,7 @@ let seq=0,pending=null,status=blocked?'failed':'saved';
 function showStatus(){
  const el=$('#save');
  const warning=$('#akWarning');if(warning)warning.hidden=status!=='failed';
- if(el)el.innerHTML=status==='failed'?'Nicht gespeichert':status==='busy'?'Speichern …':draft().body?icon('ok')+' Lokal gespeichert':'';
+ if(el)el.textContent=status==='failed'?'Nicht gespeichert':'';
  $('#error').hidden=status!=='failed';
  if(blocked)$('#error').textContent='Lokaler Speicher nicht verfügbar. Änderungen werden nicht gespeichert.';
 }
